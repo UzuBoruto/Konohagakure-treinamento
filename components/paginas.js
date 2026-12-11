@@ -12,8 +12,8 @@ const Paginas = {
   emits: ['home', 'next', 'prev', 'update:resposta', 'verificar'],
   computed: {
     podeAvancar() {
-      if (!this.exercicio) return true;
-      return Boolean(this.feedback && this.feedback.ok);
+      // Temporário para debug: libera avanço sem concluir o exercício
+      return true;
     },
   },
   template: `
