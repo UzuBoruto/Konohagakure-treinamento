@@ -620,24 +620,72 @@ const app = createApp({
       }
     }
 
-    const somEstalo = new Audio('./Assets/audios/estalo.mpeg');
-    const somYoo = new Audio('./Assets/audios/yoo.mpeg');
-    somEstalo.preload = 'auto';
-    somYoo.preload = 'auto';
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    const sons = {
+      estalo: { url: './Assets/audios/estalo.mpeg', buffer: null, offset: 0, fallback: new Audio('./Assets/audios/estalo.mpeg') },
+      yoo: { url: './Assets/audios/yoo.mpeg', buffer: null, offset: 0, fallback: new Audio('./Assets/audios/yoo.mpeg') },
+    };
+    sons.estalo.fallback.preload = 'auto';
+    sons.yoo.fallback.preload = 'auto';
 
-    function tocarSom(audio) {
-      audio.currentTime = 0;
-      audio.play().catch(() => {});
+    function encontrarInicioAudio(buffer, limiar = 0.015) {
+      const dados = buffer.getChannelData(0);
+      for (let i = 0; i < dados.length; i += 1) {
+        if (Math.abs(dados[i]) > limiar) {
+          return Math.max(0, i / buffer.sampleRate);
+        }
+      }
+      return 0;
+    }
+
+    async function carregarBufferSom(item) {
+      if (!audioCtx || item.buffer) return;
+      try {
+        const resp = await fetch(item.url);
+        const arrayBuffer = await resp.arrayBuffer();
+        const decoded = await audioCtx.decodeAudioData(arrayBuffer);
+        item.buffer = decoded;
+        item.offset = encontrarInicioAudio(decoded);
+      } catch (_) {
+        // Mantém fallback em HTMLAudioElement se fetch/decode falhar
+      }
+    }
+
+    function inicializarAudio() {
+      if (!AudioCtx) return;
+      if (!audioCtx) {
+        audioCtx = new AudioCtx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      carregarBufferSom(sons.estalo);
+      carregarBufferSom(sons.yoo);
+    }
+
+    function tocarSom(chave) {
+      const item = sons[chave];
+      if (!item) return;
+
+      inicializarAudio();
+
+      if (audioCtx && item.buffer) {
+        const source = audioCtx.createBufferSource();
+        source.buffer = item.buffer;
+        source.connect(audioCtx.destination);
+        source.start(0, item.offset);
+        return;
+      }
+
+      item.fallback.currentTime = 0;
+      item.fallback.play().catch(() => {});
     }
 
     function handleButtonSound(event) {
       const btn = event.target.closest('button');
       if (!btn || btn.disabled) return;
-      if (btn.dataset.sound === 'yoo') {
-        tocarSom(somYoo);
-      } else {
-        tocarSom(somEstalo);
-      }
+      tocarSom(btn.dataset.sound === 'yoo' ? 'yoo' : 'estalo');
     }
 
     function handleKeydown(event) {
@@ -655,7 +703,8 @@ const app = createApp({
 
     onMounted(() => {
       document.addEventListener('keydown', handleKeydown);
-      document.addEventListener('click', handleButtonSound);
+      document.addEventListener('pointerdown', handleButtonSound);
+      inicializarAudio();
 
       const canvas = canvasRef.value;
       if (!canvas) return;
@@ -711,7 +760,7 @@ const app = createApp({
 
     onUnmounted(() => {
       document.removeEventListener('keydown', handleKeydown);
-      document.removeEventListener('click', handleButtonSound);
+      document.removeEventListener('pointerdown', handleButtonSound);
       window.removeEventListener('resize', handleResize);
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId);
