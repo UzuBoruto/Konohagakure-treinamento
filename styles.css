@@ -476,7 +476,7 @@ body::before {
 }
 
 .virar-pagina-leave-active {
-  transition: opacity 0.2s ease, transform 0.22s ease;
+  transition: opacity 0.2s ease 0.5s, transform 0.22s ease 0.5s;
 }
 
 .virar-pagina-enter-from {
@@ -490,9 +490,12 @@ body::before {
 }
 
 /* Transição entre tela inicial e área de treinamento */
-.troca-tela-enter-active,
-.troca-tela-leave-active {
+.troca-tela-enter-active {
   transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.troca-tela-leave-active {
+  transition: opacity 0.3s ease 0.5s, transform 0.3s ease 0.5s;
 }
 
 .troca-tela-enter-from,
@@ -502,14 +505,20 @@ body::before {
 }
 
 /* Transição do popup de confirmação */
-.popup-fade-enter-active,
-.popup-fade-leave-active {
+.popup-fade-enter-active {
   transition: opacity 0.22s ease;
 }
 
-.popup-fade-enter-active .modal,
-.popup-fade-leave-active .modal {
+.popup-fade-leave-active {
+  transition: opacity 0.22s ease 0.5s;
+}
+
+.popup-fade-enter-active .modal {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.popup-fade-leave-active .modal {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, opacity 0.22s ease 0.5s;
 }
 
 .popup-fade-enter-from,
@@ -536,6 +545,13 @@ body::before {
 
 /* Tablet e desktop (mobile-first) */
 @media (min-width: 640px) {
+  .virar-pagina-leave-active,
+  .troca-tela-leave-active,
+  .popup-fade-leave-active,
+  .popup-fade-leave-active .modal {
+    transition-delay: 0s;
+  }
+
   .welcome {
     padding: 3rem 2rem;
   }
