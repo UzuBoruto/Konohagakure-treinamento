@@ -409,7 +409,7 @@ const ETAPAS_TREINAMENTO = [
     `,
   },
   {
-    titulo: 'Site Star 72',
+    titulo: 'Site Ōkami 72',
     conteudo: `
       <p class="treinamento-divisor">════════ 🍀.🍃.☘️ ════════</p>
       <p class="treinamento-destaque">No site você pode ter acesso às lojas gennins, jutsus gerais, e até mesmo os sistemas do RPG.</p>
@@ -438,6 +438,121 @@ const ETAPAS_TREINAMENTO = [
       </ul>
       <p class="treinamento-destaque">🐸 Para conseguir um desses empregos você deve falar com o diretor responsável por ele. Ele vai aplicar um teste para te preparar para o trabalho no setor.</p>
       <p class="treinamento-divisor">════════ 🍀.🍃.🍀 ════════</p>
+    `,
+  },
+  {
+    titulo: 'Arena de Konohagakure',
+    conteudo: `
+      <p><em>Algumas regrinhas sobre luta para você:</em></p>
+      <ul class="treinamento-lista">
+        <li>• Somente juízes podem apitar lutas rankeadas; amistosas, porém, podem ser apitadas por outros membros.</li>
+        <li>• Em uma luta rankeada você tem o limite de <strong>2 erros</strong>; em lutas amistosas os erros são ilimitados.</li>
+        <li>• Caso erre algo no passo, vai levar erro.</li>
+        <li>• Ações editadas durante uma luta são anuladas.</li>
+        <li>• Caso seu card ou legenda seja anulado, não poderá ser usado novamente na luta.</li>
+      </ul>
+    `,
+  },
+  {
+    titulo: 'Como Lutar — Parte 1',
+    conteudo: `
+      <ul class="treinamento-lista">
+        <li><strong>1.</strong> Quando você deseja desafiar alguém na arena da vila, deve utilizar a ficha de desafio desafiando o seu oponente.</li>
+        <li><strong>2.</strong> Quando a ficha é aceita, a batalha começa e o juiz diz: <strong>"Apito: Apresentem-se"</strong>. Você e seu adversário devem mandar seus cards de apresentação com o número do Atk na legenda (por exemplo: <strong>Atk: 1.000.000</strong>).</li>
+        <li><strong>3.</strong> Ele fará uma lista por ordem de <strong>AG</strong> (Agilidade), um dos atributos do seu card de apresentação.</li>
+      </ul>
+      <p><strong>Atributos são:</strong></p>
+      <ul class="treinamento-lista">
+        <li>• <strong>Atk:</strong> Ataque</li>
+        <li>• <strong>Def:</strong> Defesa</li>
+        <li>• <strong>Hp:</strong> Vida</li>
+        <li>• <strong>Ag:</strong> Agilidade</li>
+        <li>• <strong>Ck:</strong> Chakra</li>
+      </ul>
+      <p class="treinamento-destaque">Card de apresentação é uma imagem do seu personagem com seus dados (atributos, nome do Pp, rank, patente e vila).</p>
+    `,
+  },
+  {
+    titulo: 'Como Lutar — Parte 2',
+    conteudo: `
+      <ul class="treinamento-lista">
+        <li><strong>1.</strong> Depois de mandarem seus cards de apresentação, vocês deverão fazer seus combos. O combo é a junção dos jutsus que você usa + legenda e ação.</li>
+        <li><strong>2.</strong> O primeiro turno serve para fazer ativações (ativar dojutsus, modos, estilos de luta, etc.). Como você está começando, no primeiro turno vai usar apenas os <strong>Clones das Sombras</strong> e os <strong>Taijutsus Simples</strong>.</li>
+        <li><strong>3.</strong> Para fazer um combo completo, você deve mandar a imagem do jutsu + a legenda do jutsu + a ação.</li>
+      </ul>
+      <div class="treinamento-destaque">
+        <p><strong>Exemplo:</strong></p>
+        <p>• Imagem do card</p>
+        <p>• Legenda do jutsu junto com o card</p>
+        <p>• <strong>Ação em negrito.</strong></p>
+      </div>
+      <p><em>Lembrando que é proibido atacar no primeiro turno; caso ataque, você terá seu card anulado e não poderá usá-lo novamente nessa luta.</em></p>
+    `,
+  },
+  {
+    titulo: 'Como Lutar — Parte 3 (Passo)',
+    conteudo: `
+      <ul class="treinamento-lista">
+        <li><strong>1.</strong> Ao finalizar o seu combo, você vai fazer o <strong>passo</strong>, que é um resumo de tudo o que foi utilizado no seu turno.</li>
+        <li><strong>2.</strong> Veja como um passo completo é formado:</li>
+      </ul>
+      <div class="treinamento-destaque">
+        <p><strong>Passo</strong></p>
+        <p>– 5k de ck p/ ativar a Técnica Sensorial</p>
+        <p><strong>Atributos Restantes:</strong><br />Atk: 1.000.000 | Def: 1.000.000 | Hp: 1.000.000 | Ag: 1.000.000 | Ck: 995.000</p>
+        <p><strong>Encerro</strong></p>
+      </div>
+      <ul class="treinamento-lista">
+        <li>• Primeiro coloque a quantidade de atributo gasto para cada ação.</li>
+        <li>• Depois desconte o que foi gasto dos seus atributos e finalize com <strong>Encerro</strong>.</li>
+        <li><strong>3.</strong> Todos os gastos do turno devem ser colocados no mesmo passo, e caso crie clones, eles também devem ser informados no passo.</li>
+      </ul>
+    `,
+  },
+  {
+    titulo: 'Como Lutar — Parte 4',
+    conteudo: `
+      <p>A partir do <strong>segundo turno</strong> você já pode começar a atacar, mas antes disso precisa enviar uma lista de tudo o que ativou, criou ou assumiu no primeiro turno; caso não envie, tudo será desativado.</p>
+      <div class="treinamento-destaque">
+        <p><strong>Exemplo — Ativos / Assumidos / Empunhados:</strong></p>
+        <p>• {2} Clones das Sombras</p>
+        <p>• Taijutsus Simples</p>
+      </div>
+      <p>Ao enviar a lista, você já pode dar início ao seu turno de ataque.</p>
+    `,
+  },
+  {
+    titulo: 'Como Lutar — Parte 5',
+    conteudo: `
+      <p>No site gennin temos os <strong>jutsus gennins</strong>, e você vai poder utilizar um deles no treinamento: a <strong>Cintilação Corporal</strong>.</p>
+      <p>A Cintilação Corporal pode ser usada em qualquer turno para escapar de ataques, cintilando pela arena.</p>
+      <p><strong>No RPG também temos os jutsus elementais, que são:</strong></p>
+      <ul class="treinamento-lista">
+        <li>• Água</li>
+        <li>• Vento</li>
+        <li>• Fogo</li>
+        <li>• Terra</li>
+        <li>• Raio</li>
+      </ul>
+      <p class="treinamento-destaque">A partir do segundo turno, você poderá utilizar um jutsu elemental que o seu personagem domina. Cada elemento tem 4 jutsus na mesma aba dos jutsus gennins no site, e o seu treinador escolherá um deles para ser usado no treinamento.</p>
+    `,
+  },
+  {
+    titulo: 'Ranks de Velocidade',
+    conteudo: `
+      <p>Ainda sobre a mecânica de lutas, não podemos esquecer da velocidade dos seus movimentos.</p>
+      <p>Em uma luta, se o seu movimento ou jutsu for mais lento que a tentativa de defesa do oponente, você pode não ter sucesso ao tentar atingi-lo.</p>
+      <ul class="treinamento-lista">
+        <li>• <strong>Rank 7:</strong> Parado</li>
+        <li>• <strong>Rank 6:</strong> Andando</li>
+        <li>• <strong>Rank 5:</strong> Andando rápido</li>
+        <li>• <strong>Rank 4:</strong> Correndo</li>
+        <li>• <strong>Rank 3:</strong> Correndo rápido</li>
+        <li>• <strong>Rank 2:</strong> Correndo a ponto de enganar a visão do oponente</li>
+        <li>• <strong>Rank 1:</strong> Correndo a ponto de se tornar um borrão</li>
+        <li>• <strong>Rank 0:</strong> Velocidade instantânea</li>
+      </ul>
+      <p class="treinamento-destaque">Quanto menor o número do Rank, mais rápido você será.</p>
     `,
   },
 ];
