@@ -53,11 +53,11 @@ function validarFichaSaque(texto) {
     return { ok: false, mensagem: 'Preencha o campo "RR:" com seus ryos restantes.' };
   }
 
-  const tem550 = /\b550\s*(?:kk|000\.?000|milhoes)?\b/.test(rr);
-  if (!tem550) {
+  const tem800 = /\b800\s*(?:kk|000\.?000|milhoes)?\b/.test(rr);
+  if (!tem800) {
     return {
       ok: false,
-      mensagem: 'Confira o cálculo do "RR:": você tinha 500kk e sacou 50kk, então o total restante é 550kk.',
+      mensagem: 'Confira o cálculo do "RR:": você tinha 750kk e sacou 50kk, então o total restante é 800kk.',
     };
   }
 
@@ -101,10 +101,10 @@ function validarFichaTroca(texto) {
   }
 
   const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
-  if (!rr || !/\b400\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
+  if (!rr || !/\b650\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
     return {
       ok: false,
-      mensagem: 'Confira o campo "RR:": com 500kk iniciais menos 100kk da troca, restam 400kk.',
+      mensagem: 'Confira o campo "RR:": com 750kk iniciais menos 100kk da troca, restam 650kk.',
     };
   }
 
@@ -145,10 +145,10 @@ function validarFichaCompra(texto) {
   }
 
   const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
-  if (!rr || !/\b470\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
+  if (!rr || !/\b720\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
     return {
       ok: false,
-      mensagem: 'Confira o campo "RR:": com 500kk iniciais menos 30kk da compra, restam 470kk.',
+      mensagem: 'Confira o campo "RR:": com 750kk iniciais menos 30kk da compra, restam 720kk.',
     };
   }
 
@@ -195,10 +195,10 @@ function validarFichaPagamento(texto) {
   }
 
   const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
-  if (!rr || !/\b460\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
+  if (!rr || !/\b710\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
     return {
       ok: false,
-      mensagem: 'Confira o campo "RR:": com 500kk iniciais menos 40kk pagos, restam 460kk.',
+      mensagem: 'Confira o campo "RR:": com 750kk iniciais menos 40kk pagos, restam 710kk.',
     };
   }
 
@@ -217,7 +217,6 @@ const ETAPAS_TREINAMENTO = [
       <p><em>Antes de começarmos vou deixar umas coisas bem claras:</em></p>
       <ul class="treinamento-lista">
         <li>› 〉 🏮 .ೃ Preste atenção em tudo porque depois do treinamento você será <strong>testado</strong> (a)</li>
-        <li>› 〉 🏮 .ೃ <strong>Não é permitido</strong> estar em 2 RPGs de card ao mesmo tempo</li>
       </ul>
       <p class="treinamento-destaque">Dito isso, vamos iniciar, você está pronto?</p>
       <p class="treinamento-divisor">🍃•━━━━━━━°⌜ 赤い糸 ⌟°━━━━━━━•🍃</p>
@@ -230,7 +229,7 @@ const ETAPAS_TREINAMENTO = [
       <p><em>O RPG é dividido em grupos que representam os lugares da vila. Veja-os abaixo:</em></p>
       <ul class="treinamento-lista">
         <li>🍃 ʚ┊ <strong>Konogakure:</strong> Aqui você conversa com os outros moradores da vila, e participa de eventos.</li>
-        <li>🌎 ʚ┊ <strong>Universo:</strong> Aqui você pode falar com as outras 9 nações do RPG. Sim, temos várias vilas vizinhas.</li>
+        <li>🌎 ʚ┊ <strong>Universo:</strong> Aqui você pode falar com as outras 5 grandes nações do RPG. Sim, temos várias vilas vizinhas.</li>
         <li>💰 ʚ┊ <strong>Bank:</strong> Aqui você movimenta os seus ryos, fazendo compras, sacando ryos, etc.</li>
         <li>⚔️ ʚ┊ <strong>Treino Gennin:</strong> Aqui você pode treinar junto com seus amigos para se tornar cada vez mais forte.</li>
         <li>🛡️ ʚ┊ <strong>Arena:</strong> Aqui você luta pra valer, é o lugar das lutas oficiais.</li>
@@ -266,7 +265,7 @@ const ETAPAS_TREINAMENTO = [
       <p class="treinamento-divisor">─━━━━━━━━━━━━━━━━━━━━━━━━━━━━─</p>
       <p><em>Você vai aprender a fazer as 4 fichas mais usadas no RPG.</em></p>
       <p class="treinamento-divisor">─━━━━━━━━━━━━━━━━━━━━━━━━━━━━─</p>
-      <p class="treinamento-destaque"><em>Ryos é o nome da moeda usada no RPG. Você começa com 500.000.000 de ryos (500kk = 500 milhões)</em></p>
+      <p class="treinamento-destaque"><em>Ryos é o nome da moeda usada no RPG. Você começa com 750.000.000 de ryos (750kk = 750 milhões)</em></p>
       <p class="treinamento-divisor">─━━━━━━━━━━━━⊱🌿⊰━━━━━━━━━━━━─</p>
     `,
   },
@@ -291,7 +290,7 @@ const ETAPAS_TREINAMENTO = [
     conteudo: '',
     exercicio: {
       enunciado:
-        'Você tinha <strong>500kk</strong> e ganhou <strong>50kk</strong> em uma missão. Monte sua <strong>Ficha de saque</strong> abaixo:',
+        'Você tinha <strong>750kk</strong> e ganhou <strong>50kk</strong> em uma missão. Monte sua <strong>Ficha de saque</strong> abaixo:',
       placeholder: 'Ficha de saque\nPp: ...\nSaco: ...\nRR: ...',
       validar: validarFichaSaque,
     },
@@ -319,7 +318,7 @@ const ETAPAS_TREINAMENTO = [
     conteudo: '',
     exercicio: {
       enunciado:
-        'Você tem <strong>500kk</strong> e quer fazer sua <strong>2ª troca</strong> para o personagem <strong>Kakashi</strong>. Monte sua <strong>Ficha de troca</strong> abaixo:',
+        'Você tem <strong>750kk</strong> e quer fazer sua <strong>2ª troca</strong> para o personagem <strong>Kakashi</strong>. Monte sua <strong>Ficha de troca</strong> abaixo:',
       placeholder: 'Ficha de troca\nPp: ...\nTroco p/: ...\nNº da troca: ...\nRG: ...\nRR: ...',
       validar: validarFichaTroca,
     },
@@ -346,7 +345,7 @@ const ETAPAS_TREINAMENTO = [
     conteudo: '',
     exercicio: {
       enunciado:
-        'Você tem <strong>500kk</strong> e quer comprar um <strong>Jutsu Rank C</strong> que custa <strong>30kk</strong>. Monte sua <strong>Ficha de compra</strong> abaixo:',
+        'Você tem <strong>750kk</strong> e quer comprar um <strong>Jutsu Rank C</strong> que custa <strong>30kk</strong>. Monte sua <strong>Ficha de compra</strong> abaixo:',
       placeholder: 'Ficha de compra\nPP: ...\nCompro: ...\nPreço: ...\nRG: ...\nRR: ...',
       validar: validarFichaCompra,
     },
@@ -372,7 +371,7 @@ const ETAPAS_TREINAMENTO = [
     conteudo: '',
     exercicio: {
       enunciado:
-        'Você tem <strong>500kk</strong> e vai pagar <strong>40kk</strong> para <strong>Sakura</strong> por uma <strong>cura</strong>. Monte sua <strong>Ficha de pagamento</strong> abaixo:',
+        'Você tem <strong>750kk</strong> e vai pagar <strong>40kk</strong> para <strong>Sakura</strong> por uma <strong>cura</strong>. Monte sua <strong>Ficha de pagamento</strong> abaixo:',
       placeholder: 'Ficha de pagamento\nPp: ...\nPago: ...\nRR: ...',
       validar: validarFichaPagamento,
     },
