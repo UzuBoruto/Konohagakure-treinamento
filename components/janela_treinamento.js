@@ -30,7 +30,7 @@ const JanelaTreinamento = {
           <div class="modal__body">
             <slot />
           </div>
-          <button type="button" class="btn-modal" @click="$emit('confirm')">
+          <button type="button" class="btn-modal" data-sound="yoo" @click="$emit('confirm')">
             {{ confirmLabel }}
           </button>
         </div>

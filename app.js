@@ -620,6 +620,26 @@ const app = createApp({
       }
     }
 
+    const somEstalo = new Audio('./Assets/audios/estalo.mpeg');
+    const somYoo = new Audio('./Assets/audios/yoo.mpeg');
+    somEstalo.preload = 'auto';
+    somYoo.preload = 'auto';
+
+    function tocarSom(audio) {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    }
+
+    function handleButtonSound(event) {
+      const btn = event.target.closest('button');
+      if (!btn || btn.disabled) return;
+      if (btn.dataset.sound === 'yoo') {
+        tocarSom(somYoo);
+      } else {
+        tocarSom(somEstalo);
+      }
+    }
+
     function handleKeydown(event) {
       if (event.key === 'Escape' && confirmacaoAberta.value) {
         fecharConfirmacao();
@@ -635,6 +655,7 @@ const app = createApp({
 
     onMounted(() => {
       document.addEventListener('keydown', handleKeydown);
+      document.addEventListener('click', handleButtonSound);
 
       const canvas = canvasRef.value;
       if (!canvas) return;
@@ -690,6 +711,7 @@ const app = createApp({
 
     onUnmounted(() => {
       document.removeEventListener('keydown', handleKeydown);
+      document.removeEventListener('click', handleButtonSound);
       window.removeEventListener('resize', handleResize);
       if (animationFrameId !== null) {
         cancelAnimationFrame(animationFrameId);
