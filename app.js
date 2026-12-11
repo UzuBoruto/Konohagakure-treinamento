@@ -673,7 +673,23 @@ const app = createApp({
       if (audioCtx && item.buffer) {
         const source = audioCtx.createBufferSource();
         source.buffer = item.buffer;
-        source.connect(audioCtx.destination);
+
+        if (chave === 'yoo') {
+          const gainNode = audioCtx.createGain();
+          const agora = audioCtx.currentTime;
+          const duracao = Math.max(0.15, item.buffer.duration - item.offset);
+          const fadeDuracao = Math.min(0.28, duracao * 0.35);
+
+          gainNode.gain.setValueAtTime(1, agora);
+          gainNode.gain.setValueAtTime(1, agora + duracao - fadeDuracao);
+          gainNode.gain.linearRampToValueAtTime(0, agora + duracao);
+
+          source.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+        } else {
+          source.connect(audioCtx.destination);
+        }
+
         source.start(0, item.offset);
         return;
       }
