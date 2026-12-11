@@ -1,0 +1,609 @@
+const { createApp, ref, computed, onMounted, onUnmounted } = Vue;
+
+function normalizarTexto(texto) {
+  return texto
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function extrairLinhaCampo(texto, padraoCampo) {
+  const linhas = texto.split(/\r?\n/);
+  for (const linha of linhas) {
+    const norm = normalizarTexto(linha).trim();
+    if (padraoCampo.test(norm)) {
+      return norm.replace(padraoCampo, '').trim();
+    }
+  }
+  return null;
+}
+
+function validarFichaSaque(texto) {
+  const norm = normalizarTexto(texto);
+  if (!norm.trim()) {
+    return { ok: false, mensagem: 'Escreva sua ficha de saque antes de verificar.' };
+  }
+
+  if (!norm.includes('ficha de saque')) {
+    return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de saque".' };
+  }
+
+  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  if (!pp) {
+    return { ok: false, mensagem: 'Preencha o campo "Pp:" com o nome do seu personagem.' };
+  }
+
+  const saco = extrairLinhaCampo(texto, /^(?:•\s*)?saco\s*:/);
+  if (!saco) {
+    return { ok: false, mensagem: 'Preencha o campo "Saco:" com o valor e o motivo do saque.' };
+  }
+
+  const temValor50 = /\b50\s*(?:kk|000\.?000|milhoes)?\b/.test(saco);
+  if (!temValor50) {
+    return { ok: false, mensagem: 'No campo "Saco:", informe o valor de 50kk (ou 50.000.000).' };
+  }
+
+  const semValor = saco.replace(/\b50\s*(?:kk|000\.?000|milhoes)?\b/, '').replace(/[^a-z0-9]/g, '');
+  if (semValor.length < 3) {
+    return { ok: false, mensagem: 'No campo "Saco:", além do valor, explique também o motivo do saque.' };
+  }
+
+  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  if (!rr) {
+    return { ok: false, mensagem: 'Preencha o campo "RR:" com seus ryos restantes.' };
+  }
+
+  const tem550 = /\b550\s*(?:kk|000\.?000|milhoes)?\b/.test(rr);
+  if (!tem550) {
+    return {
+      ok: false,
+      mensagem: 'Confira o cálculo do "RR:": você tinha 500kk e sacou 50kk, então o total restante é 550kk.',
+    };
+  }
+
+  return {
+    ok: true,
+    mensagem: 'Perfeito! Ficha de saque correta (lembre-se apenas de enviar o print junto no grupo oficial).',
+  };
+}
+
+function validarFichaTroca(texto) {
+  const norm = normalizarTexto(texto);
+  if (!norm.trim()) {
+    return { ok: false, mensagem: 'Escreva sua ficha de troca antes de verificar.' };
+  }
+
+  if (!norm.includes('ficha de troca')) {
+    return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de troca".' };
+  }
+
+  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  if (!pp) {
+    return { ok: false, mensagem: 'Preencha o campo "Pp:" com o nome do seu personagem atual.' };
+  }
+
+  const trocoPara = extrairLinhaCampo(texto, /^(?:•\s*)?troco\s*(?:p\/|para)\s*:/);
+  if (!trocoPara || !trocoPara.includes('kakashi')) {
+    return { ok: false, mensagem: 'Preencha "Troco p/:" com o personagem desejado (Kakashi).' };
+  }
+
+  const temNumero2 = /(?:n[º°o]?\s*(?:da\s*)?troca|troca)\s*:?\s*2\b/.test(norm) || /\b2[ª°a]\b/.test(norm);
+  if (!temNumero2) {
+    return { ok: false, mensagem: 'Informe o "Nº da troca" como 2 (2ª troca).' };
+  }
+
+  const rg = extrairLinhaCampo(texto, /^(?:•\s*)?rg\s*:/);
+  if (!rg || !/\b100\s*(?:kk|000\.?000|milhoes)?\b/.test(rg)) {
+    return {
+      ok: false,
+      mensagem: 'Confira o campo "RG:": a partir da 2ª troca o valor é 100kk.',
+    };
+  }
+
+  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  if (!rr || !/\b400\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
+    return {
+      ok: false,
+      mensagem: 'Confira o campo "RR:": com 500kk iniciais menos 100kk da troca, restam 400kk.',
+    };
+  }
+
+  return {
+    ok: true,
+    mensagem: 'Excelente! Ficha de troca preenchida e calculada corretamente.',
+  };
+}
+
+function validarFichaCompra(texto) {
+  const norm = normalizarTexto(texto);
+  if (!norm.trim()) {
+    return { ok: false, mensagem: 'Escreva sua ficha de compra antes de verificar.' };
+  }
+
+  if (!/fichas?\s+de\s+compras?/.test(norm)) {
+    return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de compra" (ou "Fichas de compra").' };
+  }
+
+  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  if (!pp) {
+    return { ok: false, mensagem: 'Preencha o campo "PP:" com o nome do seu personagem.' };
+  }
+
+  const compro = extrairLinhaCampo(texto, /^(?:•\s*)?compro\s*:/);
+  if (!compro || !compro.includes('jutsu')) {
+    return { ok: false, mensagem: 'Preencha "Compro:" com o item desejado (Jutsu Rank C).' };
+  }
+
+  const preco = extrairLinhaCampo(texto, /^(?:•\s*)?preco\s*:/);
+  if (!preco || !/\b30\s*(?:kk|000\.?000|milhoes)?\b/.test(preco)) {
+    return { ok: false, mensagem: 'Preencha "Preço:" com o valor do item (30kk).' };
+  }
+
+  const rg = extrairLinhaCampo(texto, /^(?:•\s*)?rg\s*:/);
+  if (!rg || !/\b30\s*(?:kk|000\.?000|milhoes)?\b/.test(rg)) {
+    return { ok: false, mensagem: 'Confira o campo "RG:" (ryos gastos): o valor é 30kk.' };
+  }
+
+  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  if (!rr || !/\b470\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
+    return {
+      ok: false,
+      mensagem: 'Confira o campo "RR:": com 500kk iniciais menos 30kk da compra, restam 470kk.',
+    };
+  }
+
+  return {
+    ok: true,
+    mensagem: 'Muito bem! Ficha de compra preenchida e calculada corretamente.',
+  };
+}
+
+function validarFichaPagamento(texto) {
+  const norm = normalizarTexto(texto);
+  if (!norm.trim()) {
+    return { ok: false, mensagem: 'Escreva sua ficha de pagamento antes de verificar.' };
+  }
+
+  if (!norm.includes('ficha de pagamento')) {
+    return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de pagamento".' };
+  }
+
+  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  if (!pp) {
+    return { ok: false, mensagem: 'Preencha o campo "Pp:" com o nome do seu personagem.' };
+  }
+
+  const pago = extrairLinhaCampo(texto, /^(?:•\s*)?pago\s*:/);
+  if (!pago) {
+    return { ok: false, mensagem: 'Preencha o campo "Pago:" com valor, motivo e para quem está pagando.' };
+  }
+
+  if (!/\b40\s*(?:kk|000\.?000|milhoes)?\b/.test(pago)) {
+    return { ok: false, mensagem: 'No campo "Pago:", informe o valor de 40kk.' };
+  }
+
+  if (!pago.includes('sakura')) {
+    return { ok: false, mensagem: 'No campo "Pago:", informe para quem você está pagando (Sakura).' };
+  }
+
+  const semValorENome = pago
+    .replace(/\b40\s*(?:kk|000\.?000|milhoes)?\b/, '')
+    .replace(/sakura/, '')
+    .replace(/[^a-z0-9]/g, '');
+  if (semValorENome.length < 3) {
+    return { ok: false, mensagem: 'No campo "Pago:", informe também o motivo do pagamento (ex: cura).' };
+  }
+
+  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  if (!rr || !/\b460\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
+    return {
+      ok: false,
+      mensagem: 'Confira o campo "RR:": com 500kk iniciais menos 40kk pagos, restam 460kk.',
+    };
+  }
+
+  return {
+    ok: true,
+    mensagem: 'Show! Ficha de pagamento correta (lembre-se de ter o motivo/print quando for pagar no grupo).',
+  };
+}
+
+const ETAPAS_TREINAMENTO = [
+  {
+    titulo: 'Orientações Iniciais',
+    conteudo: `
+      <p class="treinamento-divisor">🍃•━━━━━━━°⌜ 赤い糸 ⌟°━━━━━━━•🍃</p>
+      <p>-ˋˏ 🔅 ˎˊ- <strong>Olá, sou seu novo treinador. Espero que consigamos nos dar bem nessa parte que vai desencadear sua jornada no RPG!</strong></p>
+      <p><em>Antes de começarmos vou deixar umas coisas bem claras:</em></p>
+      <ul class="treinamento-lista">
+        <li>› 〉 🏮 .ೃ Preste atenção em tudo porque depois do treinamento você será <strong>testado</strong> (a)</li>
+        <li>› 〉 🏮 .ೃ <strong>Não é permitido</strong> estar em 2 RPGs de card ao mesmo tempo</li>
+      </ul>
+      <p class="treinamento-destaque">Dito isso, vamos iniciar, você está pronto?</p>
+      <p class="treinamento-divisor">🍃•━━━━━━━°⌜ 赤い糸 ⌟°━━━━━━━•🍃</p>
+    `,
+  },
+  {
+    titulo: 'Grupos da Vila',
+    conteudo: `
+      <p class="treinamento-divisor">🍃 · · ────────── ·𖥸· ────────── · · 🍃</p>
+      <p><em>O RPG é dividido em grupos que representam os lugares da vila. Veja-os abaixo:</em></p>
+      <ul class="treinamento-lista">
+        <li>🍃 ʚ┊ <strong>Konogakure:</strong> Aqui você conversa com os outros moradores da vila, e participa de eventos.</li>
+        <li>🌎 ʚ┊ <strong>Universo:</strong> Aqui você pode falar com as outras 9 nações do RPG. Sim, temos várias vilas vizinhas.</li>
+        <li>💰 ʚ┊ <strong>Bank:</strong> Aqui você movimenta os seus ryos, fazendo compras, sacando ryos, etc.</li>
+        <li>⚔️ ʚ┊ <strong>Treino Gennin:</strong> Aqui você pode treinar junto com seus amigos para se tornar cada vez mais forte.</li>
+        <li>🛡️ ʚ┊ <strong>Arena:</strong> Aqui você luta pra valer, é o lugar das lutas oficiais.</li>
+        <li>📜 ʚ┊ <strong>Quadro de Avisos:</strong> Aqui você vê as novidades, avisos e notificações da vila.</li>
+      </ul>
+      <p class="treinamento-destaque">Todos os grupos exceto o universo são obrigatório e você deve estar em todos.</p>
+      <p class="treinamento-divisor">🍃 · · ─────────────────────── · · 🍃</p>
+    `,
+  },
+  {
+    titulo: 'Regras da Vila',
+    conteudo: `
+      <p class="treinamento-divisor">🍃△🍃△🍃△🍃△🍃△🍃△🍃△🍃△🍃△🍃△</p>
+      <p class="treinamento-destaque" style="text-align: center;">🌩️✫⍣⁎REGRAS⁎⍣✫🌩️</p>
+      <ul class="treinamento-lista">
+        <li><strong>1°</strong> <em>Não pode existir chat aleatório nos grupos: Bank, Arena e Quadro de Avisos.</em></li>
+        <li><strong>2°</strong> <em>Sem Flood (mandar mais de 4 figurinhas ou outro conteúdo).</em></li>
+        <li><strong>3°</strong> <em>Manter o respeito com todos.</em></li>
+        <li><strong>4°</strong> <em>Sem conteúdos obscenos nos grupos.</em></li>
+        <li><strong>5°</strong> <em>Ser ativo na vila.</em></li>
+        <li><strong>6°</strong> <em>Apologia ao suicídio ou automutilação</em></li>
+        <li><strong>7°</strong> <em>Não desrespeitar os demais membros</em></li>
+        <li><strong>8°</strong> <em>Evite discussões na vila, e tentar resolver seus conflitos da forma mais amistosa possível</em></li>
+      </ul>
+      <p class="treinamento-divisor">🍃△🍃△🍃△🍃△🍃△🍃△🍃△🍃△🍃△🍃△</p>
+    `,
+  },
+  {
+    titulo: 'O Bank e os Ryos',
+    conteudo: `
+      <p class="treinamento-divisor">─━━━━━━━━━━━━⊱🌿⊰━━━━━━━━━━━━─</p>
+      <p><em>No bank você movimenta os seus <strong>ryos</strong>. Comprando, pagando, ganhando, trocando de personagem e etc.</em></p>
+      <p class="treinamento-divisor">─━━━━━━━━━━━━━━━━━━━━━━━━━━━━─</p>
+      <p><em>Você vai aprender a fazer as 4 fichas mais usadas no RPG.</em></p>
+      <p class="treinamento-divisor">─━━━━━━━━━━━━━━━━━━━━━━━━━━━━─</p>
+      <p class="treinamento-destaque"><em>Ryos é o nome da moeda usada no RPG. Você começa com 500.000.000 de ryos (500kk = 500 milhões)</em></p>
+      <p class="treinamento-divisor">─━━━━━━━━━━━━⊱🌿⊰━━━━━━━━━━━━─</p>
+    `,
+  },
+  {
+    titulo: 'Ficha de Saque',
+    conteudo: `
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+      <p><strong>As fichas de saque são utilizadas para sacar quantias recebidas por trabalhos prestados, eventos...</strong></p>
+      <p>✿ Ela é formada por:</p>
+      <ul class="treinamento-lista">
+        <li>• Nome da ficha (ficha de saque)</li>
+        <li>• <strong>Pp:</strong> nome do seu personagem</li>
+        <li>• <strong>Saco:</strong> (coloca o valor e motivo para estar sacando)</li>
+        <li>• <strong>RR:</strong> coloca os seus ryos restantes (que são a somatória do que você ganhou agora com o que já tinha antes)</li>
+      </ul>
+      <p class="treinamento-destaque">• Lembrando que quando mandam você sacar você deve enviar um print que vai servir de comprovante para o seu saque. O print deve ser enviado junto com a ficha!</p>
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+    `,
+  },
+  {
+    titulo: 'Exercício — Ficha de Saque',
+    conteudo: '',
+    exercicio: {
+      enunciado:
+        'Você tinha <strong>500kk</strong> e ganhou <strong>50kk</strong> em uma missão. Monte sua <strong>Ficha de saque</strong> abaixo:',
+      placeholder: 'Ficha de saque\nPp: ...\nSaco: ...\nRR: ...',
+      validar: validarFichaSaque,
+    },
+  },
+  {
+    titulo: 'Ficha de Troca',
+    conteudo: `
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+      <p>• <strong>As fichas de troca são utilizadas para fazer a troca de personagens</strong></p>
+      <p>✿ Ela é formada por:</p>
+      <ul class="treinamento-lista">
+        <li>• Nome da ficha (ficha de troca)</li>
+        <li>• <strong>Pp:</strong> nome do seu personagem</li>
+        <li>• <strong>Troco p/:</strong> (coloca o nome do personagem desejado)</li>
+        <li>• <strong>Nº da troca</strong></li>
+        <li>• <strong>RG:</strong> valor da troca</li>
+        <li>• <strong>RR:</strong> quantidade de ryos que restou</li>
+      </ul>
+      <p class="treinamento-destaque">• Lembrando que a primeira troca é grátis, e a partir da segunda a troca equivale a 100kk.</p>
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+    `,
+  },
+  {
+    titulo: 'Exercício — Ficha de Troca',
+    conteudo: '',
+    exercicio: {
+      enunciado:
+        'Você tem <strong>500kk</strong> e quer fazer sua <strong>2ª troca</strong> para o personagem <strong>Kakashi</strong>. Monte sua <strong>Ficha de troca</strong> abaixo:',
+      placeholder: 'Ficha de troca\nPp: ...\nTroco p/: ...\nNº da troca: ...\nRG: ...\nRR: ...',
+      validar: validarFichaTroca,
+    },
+  },
+  {
+    titulo: 'Ficha de Compra',
+    conteudo: `
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+      <p>• <strong>A ficha de compras é utilizada para comprar os seus jutsus, up do card de jutsu ou apresentação, e atributos.</strong></p>
+      <p>✿ Ela é formada por:</p>
+      <ul class="treinamento-lista">
+        <li>• Nome da ficha (fichas de compra)</li>
+        <li>• <strong>PP:</strong> nome do seu Personagem</li>
+        <li>• <strong>Compro:</strong> coloca o item desejado</li>
+        <li>• <strong>Preço:</strong> coloca o valor do item</li>
+        <li>• <strong>RG:</strong> ryos gastos</li>
+        <li>• <strong>RR:</strong> ryos restantes</li>
+      </ul>
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+    `,
+  },
+  {
+    titulo: 'Exercício — Ficha de Compra',
+    conteudo: '',
+    exercicio: {
+      enunciado:
+        'Você tem <strong>500kk</strong> e quer comprar um <strong>Jutsu Rank C</strong> que custa <strong>30kk</strong>. Monte sua <strong>Ficha de compra</strong> abaixo:',
+      placeholder: 'Ficha de compra\nPP: ...\nCompro: ...\nPreço: ...\nRG: ...\nRR: ...',
+      validar: validarFichaCompra,
+    },
+  },
+  {
+    titulo: 'Ficha de Pagamento',
+    conteudo: `
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+      <p><strong>As fichas de Pagamento são utilizadas para pagar quantias por trabalhos prestados, alguma dúvida...</strong></p>
+      <p>✿ Ela é formada por:</p>
+      <ul class="treinamento-lista">
+        <li>• Nome da ficha (ficha de Pagamento)</li>
+        <li>• <strong>Pp:</strong> nome do seu personagem</li>
+        <li>• <strong>Pago:</strong> (coloca o valor, o motivo e pra quem você tá pagando)</li>
+        <li>• <strong>RR:</strong> coloca os seus ryos restantes (que é os seus ryos de antes menos os que você pagou agora)</li>
+      </ul>
+      <p class="treinamento-destaque">• Lembrando que quando você for pagar alguém, você deve ter um motivo e/ou um print do motivo.</p>
+      <p class="treinamento-divisor">❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃</p>
+    `,
+  },
+  {
+    titulo: 'Exercício — Ficha de Pagamento',
+    conteudo: '',
+    exercicio: {
+      enunciado:
+        'Você tem <strong>500kk</strong> e vai pagar <strong>40kk</strong> para <strong>Sakura</strong> por uma <strong>cura</strong>. Monte sua <strong>Ficha de pagamento</strong> abaixo:',
+      placeholder: 'Ficha de pagamento\nPp: ...\nPago: ...\nRR: ...',
+      validar: validarFichaPagamento,
+    },
+  },
+  {
+    titulo: 'Patentes e Cargos',
+    conteudo: `
+      <p class="treinamento-divisor">╭──────────────────</p>
+      <p><em>🍃 Algumas patentes/cargos do RPG e como conseguí-los:</em></p>
+      <ul class="treinamento-lista">
+        <li>▫️ <strong>Hokage:</strong> Não há algo específico a se fazer: você deve se esforçar em tudo o suficiente para o atual Kage reconhecer seu trabalho e colocá-lo como seu sucessor.</li>
+        <li>▫️ <strong>Vice-Kage:</strong> É o mesmo para se tornar Kage: o requisito é reconhecimento.</li>
+        <li>▫️ <strong>Jounnin:</strong> Deve se passar no exame Jounnin, isso já sendo Chunnin.</li>
+        <li>▫️ <strong>Chunnin:</strong> Você deve passar no exame Chunnin.</li>
+        <li>▫️ <strong>Gennin:</strong> Você deve passar no teste aplicado depois do treinamento.</li>
+      </ul>
+      <p class="treinamento-divisor">╰───────────────</p>
+    `,
+  },
+  {
+    titulo: 'Títulos Especiais',
+    conteudo: `
+      <p class="treinamento-divisor">❏ 🐌 ❐ 🐸 ❏ 🐍 ❏ 🐌 ❐ 🐸 ❏ 🐍 ❐ 🍃</p>
+      <p>❖ <strong>Anbu:</strong> Assim como no anime, os anbus são ninjas secretos que viajam para cumprir missões sigilosas, e também cuidam da proteção da vila. Para se tornar anbu você deve passar no exame anbu, depois de se tornar jounnin.</p>
+      <p>✠ <strong>No RPG, cada vila tem um título no qual membros podem conquistar após cumprir tudo que for necessário para obtê-los.</strong> Segue abaixo uma breve explicação sobre o título:</p>
+      <p>࿐᭄ཽ༵┊ <strong>Título de Konohagakure — Sennins:</strong> Um Sannin é um ninja que tem a habilidade de fundir seu chakra à energia natural, criando assim senjutsu, que acrescenta uma nova dimensão de poder ao usuário.</p>
+      <p class="treinamento-destaque">Quais são os benefícios de se tornar um Sennin?</p>
+      <ul class="treinamento-lista">
+        <li>☞ Nível alto de atributos.</li>
+        <li>☞ Capacidade de lidar com invocações.</li>
+        <li>☞ Domínio do Senjutsu (Modo Sábio).</li>
+      </ul>
+      <p class="treinamento-divisor">❏ 🐌 ❐ 🐸 ❏ 🐍 ❏ 🐌 ❐ 🐸 ❏ 🐍 ❐ 🍃</p>
+    `,
+  },
+  {
+    titulo: 'Site Star 72',
+    conteudo: `
+      <p class="treinamento-divisor">════════ 🍀.🍃.☘️ ════════</p>
+      <p class="treinamento-destaque">No site você pode ter acesso às lojas gennins, jutsus gerais, e até mesmo os sistemas do RPG.</p>
+      <p><strong>⇢ Para lutar, você precisa de jutsus, certo?</strong> Quando você está na academia, tem apenas 4 jutsus: os clones, a cintilação corporal, 1 jutsu elemental que vai ser escolhido pelo seu treinador, e 1 Taijutsu (os Taijutsus Simples). Mas no RPG tem uma diversidade enorme de jutsus, Dōjutsus, ranks e atributos.</p>
+      <ul class="treinamento-lista">
+        <li>– No site, tem uma aba especial para cada personagem com alguns de seus jutsus.</li>
+        <li>– Mas também existem os jutsus elementais, que também podem ser comprados por você caso o seu personagem seja de algum dos elementais.</li>
+        <li>– Existem os ranks C, B, A, S, SS e o SSS (você evolui o rank com ryos).</li>
+      </ul>
+      <p class="treinamento-destaque">Os jutsus e atributos não são comprados direto no site, suas compras devem ser passadas para as fichas de compra e mandadas no bank.</p>
+      <p class="treinamento-divisor">════════ 🍃.🍃.🍃 ════════</p>
+    `,
+  },
+  {
+    titulo: 'Profissões',
+    conteudo: `
+      <p class="treinamento-divisor">════════ 🍀.🍃.🍀 ════════</p>
+      <ul class="treinamento-lista">
+        <li>｢👩‍🏫｣ <strong>Treinadores:</strong> Treinam os acadêmicos antes de eles entrarem na vila.</li>
+        <li>｢🎐｣ <strong>Gedos:</strong> Fazem os cards de apresentação e jutsu usados em lutas.</li>
+        <li>｢👮｣ <strong>Policial:</strong> São eles que aplicam as multas e fazem relatório diário sobre os acontecimentos na vila.</li>
+        <li>｢👨‍⚖｣ <strong>Juiz:</strong> Apitam as lutas na arena.</li>
+        <li>｢🏦｣ <strong>Banqueiros:</strong> Responsáveis por atualizar o banco.</li>
+        <li>｢👀｣ <strong>Olheiros:</strong> Eles atualizam a pontuação de lutas na arena.</li>
+        <li>｢📰｣ <strong>Jornalistas:</strong> Fazem jornais contando as notícias e novidades em Hanagakure.</li>
+      </ul>
+      <p class="treinamento-destaque">🐸 Para conseguir um desses empregos você deve falar com o diretor responsável por ele. Ele vai aplicar um teste para te preparar para o trabalho no setor.</p>
+      <p class="treinamento-divisor">════════ 🍀.🍃.🍀 ════════</p>
+    `,
+  },
+];
+
+const app = createApp({
+  setup() {
+    const canvasRef = ref(null);
+    const pagina = ref('inicio');
+    const confirmacaoAberta = ref(false);
+    const etapaAtual = ref(0);
+    const respostaFicha = ref('');
+    const feedbackFicha = ref(null);
+    let animationFrameId = null;
+
+    const etapa = computed(() => ETAPAS_TREINAMENTO[etapaAtual.value]);
+    const hasNext = computed(() => etapaAtual.value < ETAPAS_TREINAMENTO.length - 1);
+    const hasPrev = computed(() => etapaAtual.value > 0);
+
+    function resetarExercicio() {
+      respostaFicha.value = '';
+      feedbackFicha.value = null;
+    }
+
+    function verificarExercicio() {
+      const atual = etapa.value;
+      if (!atual || !atual.exercicio) return;
+      feedbackFicha.value = atual.exercicio.validar(respostaFicha.value);
+    }
+
+    function abrirConfirmacao() {
+      confirmacaoAberta.value = true;
+    }
+
+    function fecharConfirmacao() {
+      confirmacaoAberta.value = false;
+    }
+
+    function iniciarTreinamento() {
+      confirmacaoAberta.value = false;
+      etapaAtual.value = 0;
+      resetarExercicio();
+      pagina.value = 'treinamento';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function voltarInicio() {
+      pagina.value = 'inicio';
+      resetarExercicio();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      if (hasNext.value) {
+        etapaAtual.value += 1;
+        resetarExercicio();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function prevStep() {
+      if (hasPrev.value) {
+        etapaAtual.value -= 1;
+        resetarExercicio();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function handleKeydown(event) {
+      if (event.key === 'Escape' && confirmacaoAberta.value) {
+        fecharConfirmacao();
+      }
+    }
+
+    function handleResize() {
+      const canvas = canvasRef.value;
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    onMounted(() => {
+      document.addEventListener('keydown', handleKeydown);
+
+      const canvas = canvasRef.value;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      handleResize();
+      window.addEventListener('resize', handleResize);
+
+      const createPetal = (startAtTop = false) => ({
+        x: Math.random() * canvas.width,
+        y: startAtTop ? -20 : Math.random() * canvas.height,
+        size: 4 + Math.random() * 5,
+        speedY: 0.35 + Math.random() * 0.65,
+        speedX: -0.25 + Math.random() * 0.5,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.02,
+        opacity: 0.14 + Math.random() * 0.25,
+      });
+
+      const petals = Array.from({ length: 24 }, () => createPetal(false));
+
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of petals) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.25;
+          p.angle += p.spin;
+
+          if (p.y > canvas.height + 20) {
+            Object.assign(p, createPetal(true));
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = `rgba(232, 107, 138, ${p.opacity})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        animationFrameId = requestAnimationFrame(draw);
+      };
+
+      draw();
+    });
+
+    onUnmounted(() => {
+      document.removeEventListener('keydown', handleKeydown);
+      window.removeEventListener('resize', handleResize);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    });
+
+    return {
+      canvasRef,
+      pagina,
+      confirmacaoAberta,
+      etapaAtual,
+      totalEtapas: ETAPAS_TREINAMENTO.length,
+      etapa,
+      hasNext,
+      hasPrev,
+      respostaFicha,
+      feedbackFicha,
+      verificarExercicio,
+      abrirConfirmacao,
+      fecharConfirmacao,
+      iniciarTreinamento,
+      voltarInicio,
+      nextStep,
+      prevStep,
+    };
+  },
+});
+
+app.component('ScrollButton', ScrollButton);
+app.component('janela_treinamento', JanelaTreinamento);
+app.component('paginas', Paginas);
+app.mount('#app');

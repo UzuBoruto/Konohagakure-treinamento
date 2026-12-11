@@ -1,0 +1,19 @@
+❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃❏ 🍃 ❐ 🍃 ❏
+
+• 𝐀 𝐟𝐢𝐜𝐡𝐚 𝐝𝐞 𝐜𝐨𝐦𝐩𝐫𝐚𝐬 é 𝐮𝐭𝐢𝐥𝐢𝐳𝐚𝐝𝐚 𝐩𝐚𝐫𝐚 𝐜𝐨𝐦𝐩𝐫𝐚𝐫 𝐨𝐬 𝐬𝐞𝐮𝐬 𝐣𝐮𝐭𝐬𝐮𝐬,𝐮𝐩 𝐝𝐨 𝐜𝐚𝐫𝐝 𝐝𝐞 𝐣𝐮𝐭𝐬𝐮 𝐨𝐮 𝐚𝐩𝐫𝐞𝐬𝐞𝐧𝐭𝐚çã𝐨,𝐞 𝐚𝐭𝐫𝐢𝐛𝐮𝐭𝐨𝐬.
+
+✿ Ela é formada por:
+
+• Nome da ficha (fichas de compra)
+
+• PP: nome do seu Personagem
+
+• Compro:
+
+• Coloca ítem desejado
+• Preço: coloca o valor do ítem
+
+RG: ryos gastos
+RR: ryos restantes
+
+❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃 ❏ 🍃 ❐ 🍃❏ 🍃 ❐ 🍃 ❏
