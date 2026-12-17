@@ -9,7 +9,7 @@ const Paginas = {
     resposta: { type: String, default: '' },
     feedback: { type: Object, default: null },
   },
-  emits: ['home', 'next', 'prev', 'update:resposta', 'verificar'],
+  emits: ['home', 'next', 'prev', 'finish', 'update:resposta', 'verificar'],
   computed: {
     podeAvancar() {
       if (!this.exercicio) return true;
@@ -87,9 +87,9 @@ const Paginas = {
                 type="button"
                 class="btn-modal"
                 :disabled="!podeAvancar"
-                @click="hasNext ? $emit('next') : $emit('home')"
+                @click="hasNext ? $emit('next') : $emit('finish')"
               >
-                {{ hasNext ? 'Prosseguir' : 'Concluir' }}
+                {{ hasNext ? 'Prosseguir' : 'Ir para a Prova' }}
               </button>
             </div>
           </div>

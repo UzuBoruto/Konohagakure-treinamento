@@ -8,11 +8,12 @@ function normalizarTexto(texto) {
 }
 
 function extrairLinhaCampo(texto, padraoCampo) {
+  const regex = new RegExp(`^(?:[•\\-*]\\s*)?(?:${padraoCampo})(?:\\s*:\\s*|\\s+)`);
   const linhas = texto.split(/\r?\n/);
   for (const linha of linhas) {
     const norm = normalizarTexto(linha).trim();
-    if (padraoCampo.test(norm)) {
-      return norm.replace(padraoCampo, '').trim();
+    if (regex.test(norm)) {
+      return norm.replace(regex, '').trim();
     }
   }
   return null;
@@ -28,14 +29,14 @@ function validarFichaSaque(texto) {
     return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de saque".' };
   }
 
-  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  const pp = extrairLinhaCampo(texto, 'pp');
   if (!pp) {
-    return { ok: false, mensagem: 'Preencha o campo "Pp:" com o nome do seu personagem.' };
+    return { ok: false, mensagem: 'Preencha o campo "Pp" com o nome do seu personagem.' };
   }
 
-  const saco = extrairLinhaCampo(texto, /^(?:•\s*)?saco\s*:/);
+  const saco = extrairLinhaCampo(texto, 'saco');
   if (!saco) {
-    return { ok: false, mensagem: 'Preencha o campo "Saco:" com o valor e o motivo do saque.' };
+    return { ok: false, mensagem: 'Preencha o campo "Saco" com o valor e o motivo do saque.' };
   }
 
   const temValor50 = /\b50\s*(?:kk|000\.?000|milhoes)?\b/.test(saco);
@@ -48,7 +49,7 @@ function validarFichaSaque(texto) {
     return { ok: false, mensagem: 'No campo "Saco:", além do valor, explique também o motivo do saque.' };
   }
 
-  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  const rr = extrairLinhaCampo(texto, 'rr');
   if (!rr) {
     return { ok: false, mensagem: 'Preencha o campo "RR:" com seus ryos restantes.' };
   }
@@ -77,14 +78,14 @@ function validarFichaTroca(texto) {
     return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de troca".' };
   }
 
-  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  const pp = extrairLinhaCampo(texto, 'pp');
   if (!pp) {
-    return { ok: false, mensagem: 'Preencha o campo "Pp:" com o nome do seu personagem atual.' };
+    return { ok: false, mensagem: 'Preencha o campo "Pp" com o nome do seu personagem atual.' };
   }
 
-  const trocoPara = extrairLinhaCampo(texto, /^(?:•\s*)?troco\s*(?:p\/|para)\s*:/);
+  const trocoPara = extrairLinhaCampo(texto, 'troco\\s*(?:p\\/|para)');
   if (!trocoPara || !trocoPara.includes('kakashi')) {
-    return { ok: false, mensagem: 'Preencha "Troco p/:" com o personagem desejado (Kakashi).' };
+    return { ok: false, mensagem: 'Preencha "Troco p/" com o personagem desejado (Kakashi).' };
   }
 
   const temNumero2 = /(?:n[º°o]?\s*(?:da\s*)?troca|troca)\s*:?\s*2\b/.test(norm) || /\b2[ª°a]\b/.test(norm);
@@ -92,7 +93,7 @@ function validarFichaTroca(texto) {
     return { ok: false, mensagem: 'Informe o "Nº da troca" como 2 (2ª troca).' };
   }
 
-  const rg = extrairLinhaCampo(texto, /^(?:•\s*)?rg\s*:/);
+  const rg = extrairLinhaCampo(texto, 'rg');
   if (!rg || !/\b100\s*(?:kk|000\.?000|milhoes)?\b/.test(rg)) {
     return {
       ok: false,
@@ -100,7 +101,7 @@ function validarFichaTroca(texto) {
     };
   }
 
-  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  const rr = extrairLinhaCampo(texto, 'rr');
   if (!rr || !/\b650\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
     return {
       ok: false,
@@ -124,27 +125,27 @@ function validarFichaCompra(texto) {
     return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de compra" (ou "Fichas de compra").' };
   }
 
-  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  const pp = extrairLinhaCampo(texto, 'pp');
   if (!pp) {
-    return { ok: false, mensagem: 'Preencha o campo "PP:" com o nome do seu personagem.' };
+    return { ok: false, mensagem: 'Preencha o campo "PP" com o nome do seu personagem.' };
   }
 
-  const compro = extrairLinhaCampo(texto, /^(?:•\s*)?compro\s*:/);
+  const compro = extrairLinhaCampo(texto, 'compro');
   if (!compro || !compro.includes('jutsu')) {
-    return { ok: false, mensagem: 'Preencha "Compro:" com o item desejado (Jutsu Rank C).' };
+    return { ok: false, mensagem: 'Preencha "Compro" com o item desejado (Jutsu Rank C).' };
   }
 
-  const preco = extrairLinhaCampo(texto, /^(?:•\s*)?preco\s*:/);
+  const preco = extrairLinhaCampo(texto, 'preco');
   if (!preco || !/\b30\s*(?:kk|000\.?000|milhoes)?\b/.test(preco)) {
-    return { ok: false, mensagem: 'Preencha "Preço:" com o valor do item (30kk).' };
+    return { ok: false, mensagem: 'Preencha "Preço" com o valor do item (30kk).' };
   }
 
-  const rg = extrairLinhaCampo(texto, /^(?:•\s*)?rg\s*:/);
+  const rg = extrairLinhaCampo(texto, 'rg');
   if (!rg || !/\b30\s*(?:kk|000\.?000|milhoes)?\b/.test(rg)) {
     return { ok: false, mensagem: 'Confira o campo "RG:" (ryos gastos): o valor é 30kk.' };
   }
 
-  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  const rr = extrairLinhaCampo(texto, 'rr');
   if (!rr || !/\b720\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
     return {
       ok: false,
@@ -168,14 +169,14 @@ function validarFichaPagamento(texto) {
     return { ok: false, mensagem: 'Faltou o nome da ficha: escreva "Ficha de pagamento".' };
   }
 
-  const pp = extrairLinhaCampo(texto, /^(?:•\s*)?pp\s*:/);
+  const pp = extrairLinhaCampo(texto, 'pp');
   if (!pp) {
-    return { ok: false, mensagem: 'Preencha o campo "Pp:" com o nome do seu personagem.' };
+    return { ok: false, mensagem: 'Preencha o campo "Pp" com o nome do seu personagem.' };
   }
 
-  const pago = extrairLinhaCampo(texto, /^(?:•\s*)?pago\s*:/);
+  const pago = extrairLinhaCampo(texto, 'pago');
   if (!pago) {
-    return { ok: false, mensagem: 'Preencha o campo "Pago:" com valor, motivo e para quem está pagando.' };
+    return { ok: false, mensagem: 'Preencha o campo "Pago" com valor, motivo e para quem está pagando.' };
   }
 
   if (!/\b40\s*(?:kk|000\.?000|milhoes)?\b/.test(pago)) {
@@ -194,7 +195,7 @@ function validarFichaPagamento(texto) {
     return { ok: false, mensagem: 'No campo "Pago:", informe também o motivo do pagamento (ex: cura).' };
   }
 
-  const rr = extrairLinhaCampo(texto, /^(?:•\s*)?rr\s*:/);
+  const rr = extrairLinhaCampo(texto, 'rr');
   if (!rr || !/\b710\s*(?:kk|000\.?000|milhoes)?\b/.test(rr)) {
     return {
       ok: false,
@@ -228,7 +229,7 @@ const ETAPAS_TREINAMENTO = [
       <p class="treinamento-divisor">🍃 · · ────────── ·𖥸· ────────── · · 🍃</p>
       <p><em>O RPG é dividido em grupos que representam os lugares da vila. Veja-os abaixo:</em></p>
       <ul class="treinamento-lista">
-        <li>🍃 ʚ┊ <strong>Konogakure:</strong> Aqui você conversa com os outros moradores da vila, e participa de eventos.</li>
+        <li>🍃 ʚ┊ <strong>Hanagakure:</strong> Aqui você conversa com os outros moradores da vila, e participa de eventos.</li>
         <li>🌎 ʚ┊ <strong>Universo:</strong> Aqui você pode falar com as outras 5 grandes nações do RPG. Sim, temos várias vilas vizinhas.</li>
         <li>💰 ʚ┊ <strong>Bank:</strong> Aqui você movimenta os seus ryos, fazendo compras, sacando ryos, etc.</li>
         <li>⚔️ ʚ┊ <strong>Treino Gennin:</strong> Aqui você pode treinar junto com seus amigos para se tornar cada vez mais forte.</li>
@@ -397,7 +398,7 @@ const ETAPAS_TREINAMENTO = [
       <p class="treinamento-divisor">❏ 🐌 ❐ 🐸 ❏ 🐍 ❏ 🐌 ❐ 🐸 ❏ 🐍 ❐ 🍃</p>
       <p>❖ <strong>Anbu:</strong> Assim como no anime, os anbus são ninjas secretos que viajam para cumprir missões sigilosas, e também cuidam da proteção da vila. Para se tornar anbu você deve passar no exame anbu, depois de se tornar jounnin.</p>
       <p>✠ <strong>No RPG, cada vila tem um título no qual membros podem conquistar após cumprir tudo que for necessário para obtê-los.</strong> Segue abaixo uma breve explicação sobre o título:</p>
-      <p>࿐᭄ཽ༵┊ <strong>Título de Konohagakure — Sennins:</strong> Um Sannin é um ninja que tem a habilidade de fundir seu chakra à energia natural, criando assim senjutsu, que acrescenta uma nova dimensão de poder ao usuário.</p>
+      <p>࿐᭄ཽ༵┊ <strong>Título de Hanagakure — Sennins:</strong> Um Sannin é um ninja que tem a habilidade de fundir seu chakra à energia natural, criando assim senjutsu, que acrescenta uma nova dimensão de poder ao usuário.</p>
       <p class="treinamento-destaque">Quais são os benefícios de se tornar um Sennin?</p>
       <ul class="treinamento-lista">
         <li>☞ Nível alto de atributos.</li>
@@ -440,7 +441,7 @@ const ETAPAS_TREINAMENTO = [
     `,
   },
   {
-    titulo: 'Arena de Konohagakure',
+    titulo: 'Arena de Hanagakure',
     conteudo: `
       <p><em>Algumas regrinhas sobre luta para você:</em></p>
       <ul class="treinamento-lista">
@@ -556,6 +557,189 @@ const ETAPAS_TREINAMENTO = [
   },
 ];
 
+const QUESTOES_PROVA_FINAL = [
+  {
+    pergunta: 'O que acontece após concluir o treinamento inicial de Hanagakure?',
+    opcoes: [
+      'Você já vira Jounnin automaticamente.',
+      'Você será testado(a) sobre tudo o que aprendeu.',
+      'Você perde os seus ryos iniciais.',
+      'Você entra direto no exame Anbu.',
+    ],
+    correta: 1,
+  },
+  {
+    pergunta: 'Qual é o único grupo da lista que NÃO é obrigatório participar?',
+    opcoes: ['Bank', 'Arena', 'Universo', 'Quadro de Avisos'],
+    correta: 2,
+  },
+  {
+    pergunta: 'Em qual grupo você movimenta seus ryos, faz compras e saques?',
+    opcoes: ['Treino Gennin', 'Bank', 'Hanagakure', 'Universo'],
+    correta: 1,
+  },
+  {
+    pergunta: 'Em quais grupos NÃO pode existir chat aleatório?',
+    opcoes: [
+      'Bank, Arena e Quadro de Avisos',
+      'Hanagakure, Universo e Bank',
+      'Treino Gennin, Arena e Universo',
+      'Apenas na Arena',
+    ],
+    correta: 0,
+  },
+  {
+    pergunta: 'O que é considerado Flood nas regras da vila?',
+    opcoes: [
+      'Mandar mais de 2 áudios seguidos.',
+      'Usar mais de 1 jutsu por turno.',
+      'Mandar mais de 4 figurinhas ou outro conteúdo repetido.',
+      'Falar no grupo Universo.',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Com quantos ryos um novato começa no RPG?',
+    opcoes: [
+      '100.000.000 (100kk)',
+      '500.000.000 (500kk)',
+      '750.000.000 (750kk)',
+      '1.000.000.000 (1kkk)',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Além da Ficha de Saque preenchida, o que deve ser enviado junto no Bank?',
+    opcoes: [
+      'O card de apresentação atualizado.',
+      'Um print servindo de comprovante do saque.',
+      'A assinatura de dois juízes.',
+      'Nada, apenas a ficha basta.',
+    ],
+    correta: 1,
+  },
+  {
+    pergunta: 'Como funciona o custo da Ficha de Troca de personagem?',
+    opcoes: [
+      'Todas as trocas custam 100kk.',
+      'A primeira troca é grátis e, a partir da segunda, custa 100kk.',
+      'As duas primeiras são grátis e a terceira custa 50kk.',
+      'Trocar de personagem é sempre gratuito.',
+    ],
+    correta: 1,
+  },
+  {
+    pergunta: 'Para que serve a Ficha de Compra?',
+    opcoes: [
+      'Sacar recompensas de missões e eventos.',
+      'Pagar outros jogadores por serviços prestados.',
+      'Comprar jutsus, up do card de jutsu ou apresentação, e atributos.',
+      'Desafiar oponentes na Arena.',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Na Ficha de Pagamento, o que você deve colocar no campo RR?',
+    opcoes: [
+      'Apenas o valor que você pagou agora.',
+      'Seus ryos de antes menos o que você pagou agora.',
+      'O dobro do valor pago.',
+      'O nome do personagem que recebeu o pagamento.',
+    ],
+    correta: 1,
+  },
+  {
+    pergunta: 'Como se conquista o cargo de Hokage ou Vice-Kage?',
+    opcoes: [
+      'Vencendo 5 lutas seguidas na Arena.',
+      'Pagando 500kk no Bank.',
+      'Esforçando-se o suficiente para o Kage atual reconhecer seu trabalho.',
+      'Passando no exame Chunnin.',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Qual é o título especial de Hanagakure e qual habilidade ele domina?',
+    opcoes: [
+      'Sennin, que domina o Senjutsu (Modo Sábio).',
+      'Anbu, que domina apenas Taijutsu.',
+      'Gedo, que cria cards de apresentação.',
+      'Olheiro, que apita lutas rankeadas.',
+    ],
+    correta: 0,
+  },
+  {
+    pergunta: 'Quantos jutsus iniciais você possui enquanto está na academia?',
+    opcoes: [
+      '2 jutsus (apenas clones e taijutsu).',
+      '4 jutsus (clones, cintilação corporal, 1 elemental e 1 taijutsu simples).',
+      '6 jutsus elementais à escolha.',
+      'Nenhum jutsu até virar Chunnin.',
+    ],
+    correta: 1,
+  },
+  {
+    pergunta: 'Em uma luta rankeada na Arena, qual é o limite de erros e o que ocorre com ações editadas?',
+    opcoes: [
+      'Limite de 5 erros, e ações editadas valem normalmente.',
+      'Erros ilimitados, e ações editadas perdem metade do dano.',
+      'Limite de 2 erros, e ações editadas são anuladas.',
+      'Não há limite de erros em lutas rankeadas.',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Sobre os Ranks de Velocidade, qual afirmação está correta?',
+    opcoes: [
+      'Quanto maior o número do Rank, mais rápido você é.',
+      'Rank 7 é velocidade instantânea.',
+      'Quanto menor o número do Rank, mais rápido você é (Rank 0 é instantânea).',
+      'Todos os ranks têm a mesma velocidade.',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Qual profissão do RPG é responsável por apitar as lutas na Arena?',
+    opcoes: ['Olheiro', 'Juiz', 'Policial', 'Banqueiro'],
+    correta: 1,
+  },
+  {
+    pergunta: 'Quem faz os cards de apresentação e de jutsu usados nas lutas?',
+    opcoes: ['Jornalistas', 'Treinadores', 'Gedos', 'Olheiros'],
+    correta: 2,
+  },
+  {
+    pergunta: 'O que é proibido fazer no primeiro turno de uma luta?',
+    opcoes: [
+      'Ativar Clones das Sombras.',
+      'Ativar Taijutsus Simples.',
+      'Atacar o oponente (o primeiro turno serve apenas para ativações).',
+      'Fazer o passo com os atributos restantes.',
+    ],
+    correta: 2,
+  },
+  {
+    pergunta: 'Antes de começar a atacar a partir do segundo turno, o que é obrigatório enviar?',
+    opcoes: [
+      'Uma nova Ficha de Troca.',
+      'A lista de tudo o que ativou, criou ou assumiu no primeiro turno.',
+      'O print de todos os seus ryos no Bank.',
+      'Apenas a palavra "Encerro".',
+    ],
+    correta: 1,
+  },
+  {
+    pergunta: 'Qual jutsu gennin pode ser usado em qualquer turno para escapar de ataques cintilando pela arena?',
+    opcoes: [
+      'Cintilação Corporal',
+      'Técnica Sensorial',
+      'Senjutsu',
+      'Clones das Sombras',
+    ],
+    correta: 0,
+  },
+];
+
 const app = createApp({
   setup() {
     const canvasRef = ref(null);
@@ -617,6 +801,12 @@ const app = createApp({
         resetarExercicio();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+    }
+
+    function abrirProvaFinal() {
+      resetarExercicio();
+      pagina.value = 'prova';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -788,6 +978,7 @@ const app = createApp({
       confirmacaoAberta,
       etapaAtual,
       totalEtapas: ETAPAS_TREINAMENTO.length,
+      questoesProva: QUESTOES_PROVA_FINAL,
       etapa,
       hasNext,
       hasPrev,
@@ -800,6 +991,7 @@ const app = createApp({
       voltarInicio,
       nextStep,
       prevStep,
+      abrirProvaFinal,
     };
   },
 });
@@ -807,4 +999,5 @@ const app = createApp({
 app.component('ScrollButton', ScrollButton);
 app.component('janela_treinamento', JanelaTreinamento);
 app.component('paginas', Paginas);
+app.component('prova-final', ProvaFinal);
 app.mount('#app');

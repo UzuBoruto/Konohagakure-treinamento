@@ -10,12 +10,13 @@
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
   <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
-  <script src="components/ScrollButton.js" defer></script>
-  <script src="components/janela_treinamento.js" defer></script>
-  <script src="components/paginas.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="components/ScrollButton.js?v=2" defer></script>
+  <script src="components/janela_treinamento.js?v=2" defer></script>
+  <script src="components/paginas.js?v=2" defer></script>
+  <script src="components/prova_final.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <div id="app" v-cloak>
@@ -53,10 +54,19 @@
         @verificar="verificarExercicio"
         @next="nextStep"
         @prev="prevStep"
+        @finish="abrirProvaFinal"
         @home="voltarInicio"
       >
         <div v-html="etapa.conteudo"></div>
       </paginas>
+
+      <!-- Página Final: Prova de 15 Questões -->
+      <prova-final
+        v-else-if="pagina === 'prova'"
+        key="prova"
+        :questoes="questoesProva"
+        @home="voltarInicio"
+      />
     </Transition>
 
     <!-- Popup rosa de confirmação motivadora antes do treino -->
