@@ -1604,4 +1604,8 @@ body::before {
   stop-color: #22c55e !important;
 }
 
+.modal__paper {
+  background: #22c55e !important;
+}
+
 
