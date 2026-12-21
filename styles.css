@@ -1593,3 +1593,19 @@ body::before {
 .modal__paper path:first-of-type {
   fill: #dc2626 !important;
 }
+
+
+.modal__paper path {
+  stroke: #991b1b !important;
+}
+
+.modal__step,
+.modal__home {
+  color: #dc2626 !important;
+  border-color: #dc2626 !important;
+}
+
+.modal blockquote {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+}
