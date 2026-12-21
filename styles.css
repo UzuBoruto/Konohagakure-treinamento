@@ -1579,35 +1579,6 @@ body::before {
   }
 }
 
-
-
-.petals-canvas {
-  filter: hue-rotate(110deg);
-}
-
-
-.modal__paper path {
-  stroke: #22c55e !important;
-}
-
-
-body::before {
-  filter: hue-rotate(110deg);
-}
-
-
-.modal__paper path {
-  stroke: #22c55e !important;
-}
-
-.modal__paper stop {
-  stop-color: #22c55e !important;
-}
-
-.modal__paper {
-  background: #22c55e !important;
-}
-
 :root {
   --accent-sakura: #dc2626;
   --accent-sakura-dark: #991b1b;
@@ -1616,9 +1587,9 @@ body::before {
 
 .petals-canvas,
 body::before {
-  filter: hue-rotate(20deg) !important;
+  filter: hue-rotate(20deg) saturate(1.6) !important;
 }
 
-.modal__paper {
-  background: #dc2626 !important;
+.modal__paper path:first-of-type {
+  fill: #dc2626 !important;
 }
