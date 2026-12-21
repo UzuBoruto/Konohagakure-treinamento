@@ -559,7 +559,7 @@ const ETAPAS_TREINAMENTO = [
 
 const QUESTOES_PROVA_FINAL = [
   {
-    pergunta: 'O que acontece após concluir o treinamento inicial de Hanagakure?',
+    pergunta: 'O que acontece após concluir o treinamento inicial de Konohagakure?',
     opcoes: [
       'Você já vira Jounnin automaticamente.',
       'Você será testado(a) sobre tudo o que aprendeu.',
