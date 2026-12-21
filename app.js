@@ -575,7 +575,7 @@ const QUESTOES_PROVA_FINAL = [
   },
   {
     pergunta: 'Em qual grupo você movimenta seus ryos, faz compras e saques?',
-    opcoes: ['Treino Gennin', 'Bank', 'Hanagakure', 'Universo'],
+    opcoes: ['Treino Gennin', 'Bank', 'Konohagakure', 'Universo'],
     correta: 1,
   },
   {
