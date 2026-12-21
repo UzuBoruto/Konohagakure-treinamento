@@ -1628,7 +1628,9 @@ body::before {
   background: #991b1b !important;
   background-color: #991b1b !important;
 }
-
+.petals-canvas {
+  filter: hue-rotate(110deg) !important;
+}
  .modal .modal__paper path {
   fill: #fff8e7 !important;
   stroke: #d6c7a8 !important;
