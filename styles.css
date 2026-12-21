@@ -1594,3 +1594,14 @@ body::before {
 body::before {
   filter: hue-rotate(110deg);
 }
+
+
+.modal__paper path {
+  stroke: #22c55e !important;
+}
+
+.modal__paper stop {
+  stop-color: #22c55e !important;
+}
+
+
