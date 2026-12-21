@@ -582,7 +582,7 @@ const QUESTOES_PROVA_FINAL = [
     pergunta: 'Em quais grupos NÃO pode existir chat aleatório?',
     opcoes: [
       'Bank, Arena e Quadro de Avisos',
-      'Hanagakure, Universo e Bank',
+      'Konohagakure, Universo e Bank',
       'Treino Gennin, Arena e Universo',
       'Apenas na Arena',
     ],
