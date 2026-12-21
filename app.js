@@ -398,7 +398,7 @@ const ETAPAS_TREINAMENTO = [
       <p class="treinamento-divisor">❏ 🐌 ❐ 🐸 ❏ 🐍 ❏ 🐌 ❐ 🐸 ❏ 🐍 ❐ 🍃</p>
       <p>❖ <strong>Anbu:</strong> Assim como no anime, os anbus são ninjas secretos que viajam para cumprir missões sigilosas, e também cuidam da proteção da vila. Para se tornar anbu você deve passar no exame anbu, depois de se tornar jounnin.</p>
       <p>✠ <strong>No RPG, cada vila tem um título no qual membros podem conquistar após cumprir tudo que for necessário para obtê-los.</strong> Segue abaixo uma breve explicação sobre o título:</p>
-      <p>࿐᭄ཽ༵┊ <strong>Título de Hanagakure — Sennins:</strong> Um Sannin é um ninja que tem a habilidade de fundir seu chakra à energia natural, criando assim senjutsu, que acrescenta uma nova dimensão de poder ao usuário.</p>
+      <p>࿐᭄ཽ༵┊ <strong>Título de Konohagakure — Sennins:</strong> Um Sannin é um ninja que tem a habilidade de fundir seu chakra à energia natural, criando assim senjutsu, que acrescenta uma nova dimensão de poder ao usuário.</p>
       <p class="treinamento-destaque">Quais são os benefícios de se tornar um Sennin?</p>
       <ul class="treinamento-lista">
         <li>☞ Nível alto de atributos.</li>
