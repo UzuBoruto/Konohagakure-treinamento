@@ -1629,4 +1629,12 @@ body::before {
   background-color: #991b1b !important;
 }
 
-  
+ .modal .modal__paper path {
+  fill: #fff8e7 !important;
+  stroke: #d6c7a8 !important;
+}
+
+.modal {
+  background: #991b1b !important;
+  border-color: #7f1d1d !important;
+} 
