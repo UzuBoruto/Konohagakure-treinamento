@@ -7,14 +7,14 @@
 }
 
 :root {
-  --bg-base: #0a0b10;
-  --bg-surface: #141622;
-  --text-primary: #f5f3f8;
-  --text-secondary: #d2d4e2;
-  --accent-sakura: #22c55e;
-  --accent-sakura-dark: #15803d;
-  --accent-moon: #e6d7a7;
-  --border-accent: rgba(74, 222, 128, 0.35);
+  --bg-base: #10251b;
+  --bg-surface: #173927;
+  --text-primary: #f2f4ef;
+  --text-secondary: #d5e5d8;
+  --accent-sakura: #176b3a;
+  --accent-sakura-dark: #0f4f2b;
+  --accent-moon: #d8c99a;
+  --border-accent: rgba(39, 140, 76, 0.45);
 
   --font-display: 'Ninja Naruto', 'Cinzel', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -466,7 +466,7 @@ body::before {
 
 .exercicio-feedback--erro {
   background: rgba(201, 42, 66, 0.12);
-  color: #9f1239;
+  color: #14532d;
   border: 1px solid rgba(201, 42, 66, 0.35);
 }
 
@@ -735,7 +735,7 @@ body::before {
 .stat-pill--erros {
   background: rgba(201, 42, 66, 0.1);
   border: 1.5px solid rgba(201, 42, 66, 0.3);
-  color: #9f1239;
+  color: #14532d;
 }
 
 .stat-pill__num {
@@ -871,7 +871,7 @@ body::before {
 
 .welcome__title span {
   display: block;
-  background: linear-gradient(135deg, #f7a4b9 0%, var(--accent-sakura) 55%, var(--accent-moon) 100%);
+  background: linear-gradient(135deg, #a5d6a7 0%, var(--accent-sakura) 55%, var(--accent-moon) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1026,9 +1026,9 @@ body::before {
   position: relative;
   width: 100%;
   max-width: 26rem;
-  background: #d94b76;
+  background: #23834a;
   color: #171216;
-  border: 6px solid #d94b76;
+  border: 6px solid #23834a;
   outline: 3px solid #1a1114;
   border-radius: 12px;
   padding: 1.75rem 1.5rem;
@@ -1079,15 +1079,15 @@ body::before {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #b8325b;
+  color: #176b3a;
 }
 
 .modal__home {
   background: transparent;
-  border: 1.5px solid #b8325b;
+  border: 1.5px solid #176b3a;
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
-  color: #8c2747;
+  color: #1b5e20;
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 700;
@@ -1096,7 +1096,7 @@ body::before {
 }
 
 .modal__home:hover {
-  background: #d94b76;
+  background: #23834a;
   color: #ffffff;
   border-color: #1a1114;
 }
@@ -1127,7 +1127,7 @@ body::before {
 .treinamento-divisor {
   text-align: center;
   font-size: 0.78rem;
-  color: #8c2747;
+  color: #1b5e20;
   letter-spacing: 0.02em;
   max-width: 100%;
   overflow: hidden;
@@ -1145,7 +1145,7 @@ body::before {
 .treinamento-destaque {
   padding: 0.55rem 0.75rem;
   background: rgba(217, 75, 118, 0.12);
-  border-left: 3px solid #d94b76;
+  border-left: 3px solid #23834a;
   border-radius: 6px;
   font-weight: 600;
   color: #171216;
@@ -1171,7 +1171,7 @@ body::before {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #b8325b;
+  color: #176b3a;
   margin-bottom: 0.35rem;
 }
 
@@ -1198,7 +1198,7 @@ body::before {
 
 .exercicio-box__textarea:focus {
   outline: none;
-  border-color: #d94b76;
+  border-color: #23834a;
   box-shadow: 0 0 0 3px rgba(217, 75, 118, 0.18);
 }
 
@@ -1238,7 +1238,7 @@ body::before {
 
 .exercicio-feedback--erro {
   background: rgba(201, 42, 66, 0.12);
-  color: #9f1239;
+  color: #14532d;
   border: 1px solid rgba(201, 42, 66, 0.35);
 }
 
@@ -1359,7 +1359,7 @@ body::before {
 }
 
 .questao-card__num {
-  color: #b8325b;
+  color: #176b3a;
   margin-right: 0.25rem;
 }
 
@@ -1388,12 +1388,12 @@ body::before {
 }
 
 .opcao-btn:hover {
-  border-color: #d94b76;
+  border-color: #23834a;
   background: rgba(217, 75, 118, 0.06);
 }
 
 .opcao-btn--selecionada {
-  border-color: #b8325b;
+  border-color: #176b3a;
   background: rgba(217, 75, 118, 0.14);
   font-weight: 600;
 }
@@ -1411,7 +1411,7 @@ body::before {
 }
 
 .opcao-btn--selecionada .opcao-btn__letra {
-  background: #d94b76;
+  background: #23834a;
   color: #ffffff;
 }
 
@@ -1507,7 +1507,7 @@ body::before {
 .stat-pill--erros {
   background: rgba(201, 42, 66, 0.1);
   border: 1.5px solid rgba(201, 42, 66, 0.3);
-  color: #9f1239;
+  color: #14532d;
 }
 
 .stat-pill__num {
@@ -1640,3 +1640,10 @@ body::before {
   background: #991b1b !important;
   border-color: #7f1d1d !important;
 } 
+
+
+/* Ajuste do pergaminho de início: substitui o rosa por verde de Konoha */
+#scroll-sakura stop:nth-child(1) { stop-color: #4caf50; }
+#scroll-sakura stop:nth-child(2) { stop-color: #23834a; }
+#scroll-sakura stop:nth-child(3) { stop-color: #176b3a; }
+#scroll-sakura stop:nth-child(4) { stop-color: #0f4f2b; }
