@@ -1608,4 +1608,17 @@ body::before {
   background: #22c55e !important;
 }
 
+:root {
+  --accent-sakura: #dc2626;
+  --accent-sakura-dark: #991b1b;
+  --border-accent: rgba(220, 38, 38, 0.35);
+}
 
+.petals-canvas,
+body::before {
+  filter: hue-rotate(20deg) !important;
+}
+
+.modal__paper {
+  background: #dc2626 !important;
+}
