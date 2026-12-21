@@ -659,7 +659,7 @@ const QUESTOES_PROVA_FINAL = [
     correta: 2,
   },
   {
-    pergunta: 'Qual é o título especial de Hanagakure e qual habilidade ele domina?',
+    pergunta: 'Qual é o título especial de Konohagakure e qual habilidade ele domina?',
     opcoes: [
       'Sennin, que domina o Senjutsu (Modo Sábio).',
       'Anbu, que domina apenas Taijutsu.',
