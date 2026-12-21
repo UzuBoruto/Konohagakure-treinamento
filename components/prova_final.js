@@ -39,7 +39,7 @@ const ProvaFinal = {
     },
     mensagemResultado() {
       if (this.porcentagem >= 80) {
-        return 'Excelente! Você dominou os ensinamentos de Hanagakure e está pronto para se tornar Gennin.';
+        return 'Excelente! Você dominou os ensinamentos de Konohagakure e está pronto para se tornar Gennin.';
       }
       if (this.porcentagem >= 60) {
         return 'Bom trabalho! Você foi bem, mas vale revisar alguns detalhes antes das missões.';
