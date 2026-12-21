@@ -77,7 +77,7 @@ const ProvaFinal = {
           </div>
 
           <h1 class="modal__title">
-            {{ finalizada ? 'Desempenho no Treinamento' : 'Avaliação de Hanagakure' }}
+            {{ finalizada ? 'Desempenho no Treinamento' : 'Avaliação de Konohagakure' }}
           </h1>
 
           <!-- Tela de Resultado com Anel Verde -->
