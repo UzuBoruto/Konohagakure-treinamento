@@ -229,7 +229,7 @@ const ETAPAS_TREINAMENTO = [
       <p class="treinamento-divisor">🍃 · · ────────── ·𖥸· ────────── · · 🍃</p>
       <p><em>O RPG é dividido em grupos que representam os lugares da vila. Veja-os abaixo:</em></p>
       <ul class="treinamento-lista">
-        <li>🍃 ʚ┊ <strong>Hanagakure:</strong> Aqui você conversa com os outros moradores da vila, e participa de eventos.</li>
+        <li>🍃 ʚ┊ <strong>Konohagakure:</strong> Aqui você conversa com os outros moradores da vila, e participa de eventos.</li>
         <li>🌎 ʚ┊ <strong>Universo:</strong> Aqui você pode falar com as outras 5 grandes nações do RPG. Sim, temos várias vilas vizinhas.</li>
         <li>💰 ʚ┊ <strong>Bank:</strong> Aqui você movimenta os seus ryos, fazendo compras, sacando ryos, etc.</li>
         <li>⚔️ ʚ┊ <strong>Treino Gennin:</strong> Aqui você pode treinar junto com seus amigos para se tornar cada vez mais forte.</li>
