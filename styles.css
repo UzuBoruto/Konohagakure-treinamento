@@ -1578,3 +1578,9 @@ body::before {
     font-size: 3.5rem;
   }
 }
+
+
+
+.petals-canvas {
+  filter: hue-rotate(110deg);
+}
