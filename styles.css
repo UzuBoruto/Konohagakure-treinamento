@@ -1608,3 +1608,16 @@ body::before {
   background: #fee2e2 !important;
   border-color: #dc2626 !important;
 }
+
+
+  .modal__paper path:first-of-type {
+  fill: #fff8e7 !important;
+}
+
+.modal__inner,
+.modal__panel,
+.modal__box,
+.modal__card,
+.modal__content {
+  background: #991b1b !important;
+}
