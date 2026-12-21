@@ -1589,6 +1589,6 @@ body::before {
 
 
 
-.petals-canvas {
+body::before {
   filter: hue-rotate(110deg);
 }
