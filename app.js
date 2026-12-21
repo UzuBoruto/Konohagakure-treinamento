@@ -441,7 +441,7 @@ const ETAPAS_TREINAMENTO = [
     `,
   },
   {
-    titulo: 'Arena de Hanagakure',
+    titulo: 'Arena de Konohagakure',
     conteudo: `
       <p><em>Algumas regrinhas sobre luta para você:</em></p>
       <ul class="treinamento-lista">
