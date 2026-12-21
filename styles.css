@@ -903,19 +903,16 @@ body::before {
 
 
 
-/* AJUSTE DA POSIÇÃO DA TELA INICIAL */
+/* CORREÇÃO DO ESPAÇO EXCESSIVO */
 .welcome {
+  min-height: 100svh;
+  height: 100svh;
+  padding: 0.5rem 1.25rem !important;
   align-items: center;
-  padding-top: 0;
-  padding-bottom: 100px;
+  justify-content: center;
 }
 
 .welcome__content {
-  transform: translateY(-65px);
-}
-
-@media (max-height: 700px) {
-  .welcome__content {
-    transform: translateY(-30px);
-  }
+  margin: 0;
+  transform: translateY(-25px);
 }
