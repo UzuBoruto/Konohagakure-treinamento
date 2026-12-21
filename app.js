@@ -409,7 +409,7 @@ const ETAPAS_TREINAMENTO = [
     `,
   },
   {
-    titulo: 'Site Ōkami 72',
+    titulo: 'Site Tayo-To-Tsuki 72',
     conteudo: `
       <p class="treinamento-divisor">════════ 🍀.🍃.☘️ ════════</p>
       <p class="treinamento-destaque">No site você pode ter acesso às lojas gennins, jutsus gerais, e até mesmo os sistemas do RPG.</p>
