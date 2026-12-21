@@ -1621,3 +1621,12 @@ body::before {
 .modal__content {
   background: #991b1b !important;
 }
+
+.modal,
+.modal::before,
+.modal::after {
+  background: #991b1b !important;
+  background-color: #991b1b !important;
+}
+
+  
