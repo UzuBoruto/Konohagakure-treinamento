@@ -889,6 +889,7 @@ body::before {
 .btn-verificar {
   background: #10251b !important;
   border-color: #10251b !important;
+
 }
 
 .ring-progress {
@@ -897,4 +898,24 @@ body::before {
 
 .ring-percent {
   color: #176b3a !important;
+}
+
+
+
+
+/* AJUSTE DA POSIÇÃO DA TELA INICIAL */
+.welcome {
+  align-items: center;
+  padding-top: 0;
+  padding-bottom: 100px;
+}
+
+.welcome__content {
+  transform: translateY(-65px);
+}
+
+@media (max-height: 700px) {
+  .welcome__content {
+    transform: translateY(-30px);
+  }
 }
