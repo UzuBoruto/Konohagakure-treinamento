@@ -434,7 +434,7 @@ const ETAPAS_TREINAMENTO = [
         <li>｢👨‍⚖｣ <strong>Juiz:</strong> Apitam as lutas na arena.</li>
         <li>｢🏦｣ <strong>Banqueiros:</strong> Responsáveis por atualizar o banco.</li>
         <li>｢👀｣ <strong>Olheiros:</strong> Eles atualizam a pontuação de lutas na arena.</li>
-        <li>｢📰｣ <strong>Jornalistas:</strong> Fazem jornais contando as notícias e novidades em Hanagakure.</li>
+        <li>｢📰｣ <strong>Jornalistas:</strong> Fazem jornais contando as notícias e novidades em Konohagakure.</li>
       </ul>
       <p class="treinamento-destaque">🐸 Para conseguir um desses empregos você deve falar com o diretor responsável por ele. Ele vai aplicar um teste para te preparar para o trabalho no setor.</p>
       <p class="treinamento-divisor">════════ 🍀.🍃.🍀 ════════</p>
