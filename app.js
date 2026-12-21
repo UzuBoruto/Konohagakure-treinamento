@@ -950,7 +950,7 @@ const app = createApp({
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
-          ctx.fillStyle = `rgba(232, 107, 138, ${p.opacity})`;
+          ctx.fillStyle = `rgba(74, 222, 128, ${p.opacity})`;
           ctx.beginPath();
           ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
           ctx.fill();
